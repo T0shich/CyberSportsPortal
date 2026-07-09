@@ -1,4 +1,4 @@
-﻿using CyberSportsPortal.Core.Mappers;
+using CyberSportsPortal.Core.Mappers;
 using CyberSportsPortal.Data;
 using CyberSportsPortal.Data.Entities;
 using CyberSportsPortal.Data.Model.Views;
@@ -71,6 +71,14 @@ public class TeamService
                     Standing = ttr.Standing,
                     TeamId = ttr.TeamId,
                     TeamName = ttr.Team.Name,
+                    StartDate = ttr.Tournament.StartDate,
+                    EndDate = ttr.Tournament.EndDate,
+                    TournamentPrizes = ttr.Tournament.TournamentPrizes.Select(tp => new TournamentPrizeView
+                    {
+                        Id = tp.Id,
+                        Place = tp.Place,
+                        Prize = tp.Prize
+                    }).ToList()
                 }).ToList()
             })
             .ToListAsync();
@@ -126,6 +134,14 @@ public class TeamService
                     Standing = ttr.Standing,
                     TeamId = ttr.TeamId,
                     TeamName = ttr.Team.Name,
+                    StartDate = ttr.Tournament.StartDate,
+                    EndDate = ttr.Tournament.EndDate,
+                    TournamentPrizes = ttr.Tournament.TournamentPrizes.Select(tp => new TournamentPrizeView
+                    {
+                        Id = tp.Id,
+                        Place = tp.Place,
+                        Prize = tp.Prize
+                    }).ToList()
                 }).ToList()
             })
             .FirstOrDefaultAsync(x => x.Id == id);
