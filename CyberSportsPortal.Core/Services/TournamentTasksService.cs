@@ -44,13 +44,12 @@ public class TournamentTasksService
 
     public string GetTeamParticipantsNameString(List<string> teamNames)
     {
-        string result = string.Empty;
-        for (int i = 0; i < teamNames.Count; i++)
+        if (teamNames == null)
         {
-            result += teamNames[i] + ", ";
+            return string.Empty;
         }
 
-        return result;
+        return string.Join(", ", teamNames);
     }
 
     public int ComparePrizes(string prizeA, string prizeB)
