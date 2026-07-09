@@ -3,6 +3,7 @@ using CyberSportsPortal.Data.Model.Enums;
 using CyberSportsPortal.Data.Model.Views;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CyberSportsPortal.Core.Services;
 
@@ -50,11 +51,39 @@ public class TournamentTasksService
     public int ComparePrizes(string prizeA, string prizeB)
     {
         if (prizeA == prizeB)
+        {
             return 0;
-        if (prizeA[prizeA.Length - 1] > prizeB[prizeB.Length - 1])
+        }
+
+        decimal valA = 0;
+        decimal valB = 0;
+
+        bool parseSuccessA = decimal.TryParse(prizeA, out valA);
+        if (!parseSuccessA && !string.IsNullOrEmpty(prizeA))
+        {
+            var cleanA = new string(prizeA.Where(c => char.IsDigit(c) || c == '-').ToArray());
+            decimal.TryParse(cleanA, out valA);
+        }
+
+        bool parseSuccessB = decimal.TryParse(prizeB, out valB);
+        if (!parseSuccessB && !string.IsNullOrEmpty(prizeB))
+        {
+            var cleanB = new string(prizeB.Where(c => char.IsDigit(c) || c == '-').ToArray());
+            decimal.TryParse(cleanB, out valB);
+        }
+
+        if (valA > valB)
+        {
             return 1;
-        else
+        }
+        else if (valA < valB)
+        {
             return -1;
+        }
+        else
+        {
+            return 0;
+        }
     }
 
     public Dictionary<int, decimal> GetTournamentVictoryProbabilities(List<TeamWithVictoryProbabilities> teams, Dictionary<int, int> standings)
