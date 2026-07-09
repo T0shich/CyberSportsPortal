@@ -34,7 +34,12 @@ public class TournamentTasksService
 
     public int GetPlayersFromCountryCount(List<Player> players, Country country)
     {
-        return 0;
+        if (players == null)
+        {
+            return 0;
+        }
+
+        return players.Count(p => p.Country == country);
     }
 
     public string GetTeamParticipantsNameString(List<string> teamNames)
