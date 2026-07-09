@@ -1,6 +1,7 @@
-﻿using CyberSportsPortal.Data.Entities;
+using CyberSportsPortal.Data.Entities;
 using CyberSportsPortal.Data.Model.Enums;
 using CyberSportsPortal.Data.Model.Views;
+using System;
 using System.Collections.Generic;
 
 namespace CyberSportsPortal.Core.Services;
@@ -9,7 +10,25 @@ public class TournamentTasksService
 {
     public string GetTournamentStatus(Tournament tournament)
     {
-        return string.Empty;
+        if (tournament == null)
+        {
+            return string.Empty;
+        }
+
+        var now = DateTimeOffset.UtcNow;
+
+        if (now < tournament.StartDate)
+        {
+            return "Не начался";
+        }
+        else if (now > tournament.EndDate)
+        {
+            return "Окончен";
+        }
+        else
+        {
+            return "В процессе";
+        }
     }
 
     public int GetPlayersFromCountryCount(List<Player> players, Country country)
