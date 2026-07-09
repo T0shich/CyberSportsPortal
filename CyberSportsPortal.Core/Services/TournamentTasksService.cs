@@ -52,6 +52,7 @@ public class TournamentTasksService
         return string.Join(", ", teamNames);
     }
 
+
     public int ComparePrizes(string prizeA, string prizeB)
     {
         if (prizeA == prizeB)
